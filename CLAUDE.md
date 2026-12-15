@@ -16,9 +16,9 @@ Leggi questo file prima di fare qualsiasi cosa. Riassume tutto quello che è sta
   - Supabase: organizzazione "sorsi", progetto `sorsi`, ref `bqgklfnxdkbypxrvhemp`, regione eu-central-1. Lo schema v3 è eseguito, la funzione `notify` è pubblicata con `--no-verify-jwt`, i secrets VAPID sono impostati e "Confirm email" è disattivata.
   - La password del database è in `NON-CARICARE-password-db.txt`, locale e in `.gitignore`.
   - CLI: `npx supabase@latest … --remote=bqgklfnxdkbypxrvhemp`, ad esempio `db query`; per le sole letture usa `--read-only`.
-  - **Da fare:** i punti 4 (admin) e 5 (prova dal vivo) della sezione Pubblicazione.
+  - Lorenzo è super amministratore (profilo "Furfizahusen"). Il primo gruppo è stato rinominato "25035 Boyz" e ha un codice nuovo, non più `CAMBIAMI`.
 - Lorenzo ha già creato gli account **GitHub** e **Supabase**, con la sua **mail personale**. Vuole tenere separati gli account personali e quelli aziendali: in futuro farà un account GitHub aziendale a parte. Non usare credenziali o organizzazioni aziendali per questo progetto.
-- **Prossimo passo:** rendere Lorenzo amministratore e provarla dal vivo, soprattutto le **notifiche push**: non sono mai state provate su un dispositivo vero.
+- **Notifiche push provate il 15/12 su due iPhone** (Lorenzo e Paul), anche a telefono bloccato: bevuta, reazioni, autista. Ancora da provare: sorpasso e nuovo primo come banner, serata, ore di silenzio (1–9) e coda offline.
 
 ## Scelte già fatte (non rimetterle in discussione senza chiedere)
 
