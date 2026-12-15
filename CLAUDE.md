@@ -78,7 +78,7 @@ sorsi/
   - `{type:'reaction', drink_id, kind}`
   - `{type:'event', event_id}`
 - **Controlli:** verifica da sola l'utente (`auth.getUser(jwt)`), quindi la "Verify JWT" della funzione va **disattivata**. Usa `SUPABASE_SECRET_KEYS` (chiavi nuove) oppure `SUPABASE_SERVICE_ROLE_KEY`.
-- **Secrets richiesti:** `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (in `NON-CARICARE-chiavi-notifiche.txt`) e `VAPID_SUBJECT=mailto:<mail di Lorenzo>`.
+- **Secrets richiesti:** `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (in `NON-CARICARE-chiavi-notifiche.txt`) e `VAPID_SUBJECT`. Oggi vale `https://furfizahusen.github.io/sorsi/`; va bene anche una `mailto:` con una mail **vera**. Con un valore non valido (era rimasto il segnaposto `mailto:la-tua-email`) Apple rifiuta ogni invio con `403 BadJwtToken`, mentre la funzione risponde comunque 200: per capirlo bisogna guardare i log.
 - **Libreria push:** `npm:web-push@3.6.7`. Se in Deno dà problemi, l'alternativa è `jsr:@negrel/webpush`.
 - La logica di sorpassi e nuovo primo (`rankEvents`) è stata provata a parte.
 
