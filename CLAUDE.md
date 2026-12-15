@@ -11,9 +11,14 @@ Leggi questo file prima di fare qualsiasi cosa. Riassume tutto quello che è sta
 
 ## Stato attuale
 
-- Il codice è **completo ma non ancora online**. Nessun progetto Supabase, nessun repository e nessun dominio sono ancora stati configurati.
+- **Online dal 15 dicembre 2026:** https://furfizahusen.github.io/sorsi/
+  - GitHub (account personale `Furfizahusen`): https://github.com/Furfizahusen/sorsi. Pages si pubblica con GitHub Actions a ogni push su `main`.
+  - Supabase: organizzazione "sorsi", progetto `sorsi`, ref `bqgklfnxdkbypxrvhemp`, regione eu-central-1. Lo schema v3 è eseguito, la funzione `notify` è pubblicata con `--no-verify-jwt`, i secrets VAPID sono impostati e "Confirm email" è disattivata.
+  - La password del database è in `NON-CARICARE-password-db.txt`, locale e in `.gitignore`.
+  - CLI: `npx supabase@latest … --remote=bqgklfnxdkbypxrvhemp`, ad esempio `db query`; per le sole letture usa `--read-only`.
+  - **Da fare:** i punti 4 (admin) e 5 (prova dal vivo) della sezione Pubblicazione.
 - Lorenzo ha già creato gli account **GitHub** e **Supabase**, con la sua **mail personale**. Vuole tenere separati gli account personali e quelli aziendali: in futuro farà un account GitHub aziendale a parte. Non usare credenziali o organizzazioni aziendali per questo progetto.
-- **Prossimo passo:** metterla online (sezione "Pubblicazione con Claude Code") e provarla dal vivo, soprattutto le **notifiche push**: non sono mai state provate su un dispositivo vero.
+- **Prossimo passo:** rendere Lorenzo amministratore e provarla dal vivo, soprattutto le **notifiche push**: non sono mai state provate su un dispositivo vero.
 
 ## Scelte già fatte (non rimetterle in discussione senza chiedere)
 
