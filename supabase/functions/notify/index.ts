@@ -147,6 +147,8 @@ Deno.serve(async (req) => {
     if (!me?.group_id) return json({ skipped: "no_group" });
     const n = me.nickname ?? "Qualcuno";
     const messages: Record<string, string> = {}; // destinatario -> testo
+    // Titolo per tipo di avviso: iOS aggiunge già "from sorsi." sotto il titolo
+    const titles: Record<string, string> = {}; // destinatario -> titolo
     // solo le persone dello stesso gruppo
     const { data: mates } = await admin.from("profiles").select("id").eq("group_id", me.group_id).neq("id", user.id);
     const mateIds = (mates ?? []).map((m) => m.id as string);
@@ -161,18 +163,21 @@ Deno.serve(async (req) => {
       const { data: r } = await admin.from("reactions").select("created_at").eq("drink_id", body.drink_id).eq("user_id", user.id).eq("kind", body.kind).maybeSingle();
       if (!d || !r || d.group_id !== me.group_id || d.user_id === user.id) return json({ skipped: true });
       const w = String((d as any).drink_types?.label ?? d.kind).toLowerCase();
-      if (recipients.includes(d.user_id)) messages[d.user_id] = fill(pick(body.kind === "lol" ? REACT_LOL : REACT_CIN), { n, w });
+      if (recipients.includes(d.user_id)) {
+        messages[d.user_id] = fill(pick(body.kind === "lol" ? REACT_LOL : REACT_CIN), { n, w });
+        titles[d.user_id] = body.kind === "lol" ? "Risata" : "Cin cin";
+      }
       tag = `react-${d.id}`;
     } else if (body.type === "event") {
       const { data: ev } = await admin.from("events").select("id, name, created_by, created_at").eq("id", body.event_id).single();
       if (!ev || ev.created_by !== user.id || Date.now() - new Date(ev.created_at).getTime() > 5 * 60 * 1000) return json({ skipped: true });
-      for (const r of recipients) messages[r] = fill(pick(EVENT), { n, e: ev.name });
+      for (const r of recipients) { messages[r] = fill(pick(EVENT), { n, e: ev.name }); titles[r] = "Nuova serata"; }
       tag = `event-${ev.id}`;
     } else if (body.type === "driver") {
       const { data: dr } = await admin.from("drivers").select("created_at").eq("user_id", user.id)
         .order("created_at", { ascending: false }).limit(1).maybeSingle();
       if (!dr || Date.now() - new Date(dr.created_at).getTime() > 5 * 60 * 1000) return json({ skipped: true });
-      for (const r of recipients) messages[r] = fill(pick(DRIVER), { n });
+      for (const r of recipients) { messages[r] = fill(pick(DRIVER), { n }); titles[r] = "Stasera guida " + n; }
       tag = `driver-${user.id}`;
     } else {
       const { data: d } = await admin.from("drinks")
@@ -200,17 +205,17 @@ Deno.serve(async (req) => {
       const ev = rankEvents(after, user.id, d.points);
 
       for (const r of recipients) {
-        if (ev.oldLeaders.includes(r)) messages[r] = fill(pick(DETHRONED), { n, pos: ev.overtaken[r] ?? 2 });
-        else if (ev.overtaken[r]) messages[r] = fill(pick(OVERTAKEN), { n, pos: ev.overtaken[r] });
-        else if (ev.leaderChange) messages[r] = fill(pick(LEADER), { n });
-        else if (!burst) messages[r] = fill(pick(DRINK), { n, w, p });
+        if (ev.oldLeaders.includes(r)) { messages[r] = fill(pick(DETHRONED), { n, pos: ev.overtaken[r] ?? 2 }); titles[r] = "Primo posto perso"; }
+        else if (ev.overtaken[r]) { messages[r] = fill(pick(OVERTAKEN), { n, pos: ev.overtaken[r] }); titles[r] = "Sorpasso"; }
+        else if (ev.leaderChange) { messages[r] = fill(pick(LEADER), { n }); titles[r] = "Nuovo primo"; }
+        else if (!burst) { messages[r] = fill(pick(DRINK), { n, w, p }); titles[r] = "Nuova bevuta"; }
       }
     }
 
     webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT")!, Deno.env.get("VAPID_PUBLIC_KEY")!, Deno.env.get("VAPID_PRIVATE_KEY")!);
     let sent = 0;
     await Promise.all((subs ?? []).filter((s) => messages[s.user_id]).map(async (s) => {
-      const payload = JSON.stringify({ title: "sorsi.", body: messages[s.user_id], url: "./#attivita", tag });
+      const payload = JSON.stringify({ title: titles[s.user_id] ?? "sorsi.", body: messages[s.user_id], url: "./#attivita", tag });
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency: "high" });
         sent++;
