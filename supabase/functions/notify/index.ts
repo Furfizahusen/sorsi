@@ -212,7 +212,7 @@ Deno.serve(async (req) => {
     await Promise.all((subs ?? []).filter((s) => messages[s.user_id]).map(async (s) => {
       const payload = JSON.stringify({ title: "sorsi.", body: messages[s.user_id], url: "./#attivita", tag });
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency: "normal" });
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency: "high" });
         sent++;
       } catch (e) {
         const code = (e as any)?.statusCode;
