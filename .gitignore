@@ -1,0 +1,7 @@
+# Chiavi segrete: non vanno mai su GitHub
+NON-CARICARE-chiavi-notifiche.txt
+.env
+*.env
+.DS_Store
+NON-CARICARE-password-db.txt
+supabase/.temp/
